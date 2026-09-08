@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA3JbKTyGeAyKxYfuy01_AzhK4kF0-7K1CRQoEcdDBeA&s=10" type="image/x-icon">
+
+    <title>حلواني المجد | طعم يصنع الذكريات</title>
+
+    <meta name="description"
+          content="حلواني المجد - أشهى الحلويات والكيك والدونات والتورت بأجود المكونات. اطلب الآن.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="ana.css">
+
+    <style>
+        /* ================= AsK HALAWANY CHATBOT WIDGET ================= */
+        #hw-chat-btn{
+            position:fixed;
+            right:24px;
+            bottom:24px;
+            z-index:9998;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            background:linear-gradient(135deg,#c8942b,#8a5a1c);
+            color:#fff;
+            border:none;
+            border-radius:50px;
+            padding:14px 20px;
+            font-family:'Cairo',sans-serif;
+            font-weight:700;
+            font-size:15px;
+            box-shadow:0 8px 24px rgba(138,90,28,.4);
+            cursor:pointer;
+            transition:transform .2s ease, box-shadow .2s ease;
+        }
+        #hw-chat-btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 12px 28px rgba(138,90,28,.5);
+        }
+        #hw-chat-btn .hw-icon{
+            width:26px;height:26px;
+            display:flex;align-items:center;justify-content:center;
+            background:rgba(255,255,255,.2);
+            border-radius:50%;
+            font-size:15px;
+        }
+
+        #hw-chat-window{
+            position:fixed;
+            right:24px;
+            bottom:96px;
+            z-index:9999;
+            width:340px;
+            max-width:92vw;
+            height:460px;
+            max-height:75vh;
+            background:#fff;
+            border-radius:18px;
+            box-shadow:0 20px 50px rgba(0,0,0,.25);
+            display:none;
+            flex-direction:column;
+            overflow:hidden;
+            font-family:'Cairo',sans-serif;
+            direction:rtl;
+        }
+        #hw-chat-window.hw-open{ display:flex; }
+
+        #hw-chat-header{
+            background:linear-gradient(135deg,#c8942b,#8a5a1c);
+            color:#fff;
+            padding:14px 16px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+        #hw-chat-header .hw-title{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            font-weight:800;
+            font-size:15px;
+        }
+        #hw-chat-header .hw-title span.hw-dot{
+            width:9px;height:9px;border-radius:50%;
+            background:#7CFC7C;
+            display:inline-block;
+        }
+        #hw-chat-close{
+            background:transparent;
+            border:none;
+            color:#fff;
+            font-size:20px;
+            cursor:pointer;
+            line-height:1;
+        }
+
+        #hw-chat-body{
+            flex:1;
+            overflow-y:auto;
+            padding:14px;
+            background:#fbf6ef;
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+        }
+        .hw-msg{
+            max-width:82%;
+            padding:10px 13px;
+            border-radius:14px;
+            font-size:13.5px;
+            line-height:1.6;
+            white-space:pre-line;
+        }
+        .hw-msg.hw-bot{
+            align-self:flex-end;
+            background:#fff;
+            border:1px solid #eee0cc;
+            color:#3a2b16;
+            border-bottom-left-radius:4px;
+        }
+        .hw-msg.hw-user{
+            align-self:flex-start;
+            background:#8a5a1c;
+            color:#fff;
+            border-bottom-right-radius:4px;
+        }
+
+        .hw-quick{
+            display:flex;
+            flex-wrap:wrap;
+            gap:6px;
+            padding:0 14px 10px;
+            background:#fbf6ef;
+        }
+        .hw-quick button{
+            background:#fff;
+            border:1px solid #d8b978;
+            color:#8a5a1c;
+            border-radius:20px;
+            padding:6px 12px;
+            font-size:12.5px;
+            font-family:'Cairo',sans-serif;
+            cursor:pointer;
+            transition:.2s;
+        }
+        .hw-quick button:hover{
+            background:#8a5a1c;
+            color:#fff;
+        }
+
+        #hw-chat-input-area{
+            display:flex;
+            gap:8px;
+            padding:10px;
+            border-top:1px solid #eee;
+            background:#fff;
+        }
+        #hw-chat-input{
+            flex:1;
+            border:1px solid #ddd;
+            border-radius:22px;
+            padding:10px 14px;
+            font-family:'Cairo',sans-serif;
+            font-size:13.5px;
+            outline:none;
+        }
+        #hw-chat-input:focus{ border-color:#c8942b; }
+        #hw-chat-send{
+            background:#8a5a1c;
+            color:#fff;
+            border:none;
+            width:40px;height:40px;
+            border-radius:50%;
+            cursor:pointer;
+            font-size:16px;
+            flex-shrink:0;
+        }
+
+        @media (max-width:480px){
+            #hw-chat-btn span.hw-label{ display:none; }
+            #hw-chat-btn{ padding:14px; }
+            #hw-chat-window{ right:12px; bottom:86px; width:calc(100vw - 24px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="container nav">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">✦</span>
+
+            <div>
+                <strong>حلواني المجد</strong>
+                <small>طعم يصنع الذكريات</small>
+            </div>
+        </a>
+
+        <nav class="menu">
+
+            <a href="#home">الرئيسية</a>
+            <a href="#products">منتجاتنا</a>
+            <a href="#about">عن المجد</a>
+            <a href="#reviews">آراء العملاء</a>
+            <a href="#contact">تواصل معنا</a>
+
+        </nav>
+
+        <a href="tel:01130049823" class="call-btn">
+            <span>☎</span>
+            01130049823
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <div class="eyebrow">
+                <span></span>
+                مرحبًا بكم في حلواني المجد
+            </div>
+
+            <h1>
+                قطعة من
+                <span>السعادة</span>
+                في كل لقمة
+            </h1>
+
+            <p>
+                نصنع الحلويات بشغف، ونختار أجود المكونات
+                لنقدم لك مذاقًا لا يُنسى في كل مناسبة.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#products" class="primary-btn">
+                    اكتشف منتجاتنا
+                    <span>←</span>
+                </a>
+
+                <a href="https://wa.me/201130049823"
+                   class="secondary-btn"
+                   target="_blank">
+                    اطلب الآن عبر واتساب
+                </a>
+
+            </div>
+
+            <div class="hero-info">
+
+                <div class="info">
+                    <strong>20+</strong>
+                    <span>عامًا من الخبرة</span>
+                </div>
+
+                <div class="info">
+                    <strong>50K+</strong>
+                    <span>عميل سعيد</span>
+                </div>
+
+                <div class="info">
+                    <strong>100%</strong>
+                    <span>مكونات مختارة</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="image-card">
+
+                <img src="https://cdn.files.salla.network/homepage/1301588275/6cfe3d0f-e074-4be8-99a1-2ef50844461f.webp"
+                     alt="حلويات حلواني المجد">
+
+            </div>
+
+            <div class="floating-card">
+
+                <span class="star">★</span>
+
+                <div>
+                    <strong>4.9 / 5</strong>
+                    <small>تقييم عملائنا</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products-section" id="products">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">اختياراتنا</span>
+
+                <h2>
+                    حلويات تستحق
+                    <span>التجربة</span>
+                </h2>
+            </div>
+
+            <p>
+                اختر من تشكيلتنا المميزة المصنوعة يوميًا
+                بعناية وحب.
+            </p>
+
+        </div>
+
+
+        <div class="products-grid">
+
+
+            <!-- PRODUCT 1 -->
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <span class="badge">الأكثر طلبًا</span>
+
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL1CgQemnX9kugQwq7Jz3CFP7gwGm83mYQNtLjzkKQ6A&s=10"
+                        alt="كيك حلواني المجد">
+
+                    <div class="product-overlay">
+                        <a href="https://wa.me/201130049823?text=أريد طلب الكيك"
+                           target="_blank">
+                            اطلب الآن
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div>
+                        <h3>كيك المجد</h3>
+                        <p>كيك فاخر بطبقات كريمية غنية</p>
+                    </div>
+
+                    <span class="price">حسب الحجم</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 2 -->
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTnF4Tj-wZReFuhYsy9az7KsGuQbgQdFjHefEmx45HEQ&s=10"
+                        alt="تيراميسو">
+
+                    <div class="product-overlay">
+                        <a href="https://wa.me/201130049823?text=أريد طلب التيراميسو"
+                           target="_blank">
+                            اطلب الآن
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div>
+                        <h3>تيراميسو</h3>
+                        <p>قهوة وكريمة بطعم إيطالي أصيل</p>
+                    </div>
+
+                    <span class="price">مميز</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 3 -->
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <span class="badge">جديد</span>
+
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjNrYE9-9cWRMIodR3MO2nuLxRjaABIHLoOSgZC64hCg&s=10"
+                        alt="دونات">
+
+                    <div class="product-overlay">
+                        <a href="https://wa.me/201130049823?text=أريد طلب الدونات"
+                           target="_blank">
+                            اطلب الآن
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div>
+                        <h3>دونات</h3>
+                        <p>طرية، هشة ومغطاة بأشهى النكهات</p>
+                    </div>
+
+                    <span class="price">طازج يوميًا</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 4 -->
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLBFEikESrXGNQGMxmHj9AglOADvdLArgpbiwEIYzADg&s=10"
+                        alt="كيك بالفراولة">
+
+                    <div class="product-overlay">
+                        <a href="https://wa.me/201130049823?text=أريد طلب كيك الفراولة"
+                           target="_blank">
+                            اطلب الآن
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div>
+                        <h3>كيك الفراولة</h3>
+                        <p>فراولة طازجة مع كريمة غنية</p>
+                    </div>
+
+                    <span class="price">مميز</span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="products-action">
+
+            <a href="https://wa.me/201130049823" target="_blank">
+                شاهد المزيد من الحلويات
+                <span>←</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-images">
+
+            <div class="about-main">
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL1CgQemnX9kugQwq7Jz3CFP7gwGm83mYQNtLjzkKQ6A&s=10"
+                    alt="حلويات المجد">
+            </div>
+
+            <div class="experience-box">
+                <strong>20+</strong>
+                <span>عامًا من<br>الخبرة</span>
+            </div>
+
+        </div>
+
+
+        <div class="about-text">
+
+            <span class="section-label">قصتنا</span>
+
+            <h2>
+                نصنع الحلوى...
+                <br>
+                <span>ونصنع معها الذكريات</span>
+            </h2>
+
+            <p>
+                في حلواني المجد، نؤمن أن الحلوى ليست مجرد طعام،
+                بل هي لحظة فرح تجمع العائلة والأصدقاء.
+            </p>
+
+            <p>
+                لذلك نهتم بأدق التفاصيل، بدايةً من اختيار
+                المكونات وحتى الطريقة التي نقدم بها كل قطعة.
+            </p>
+
+            <div class="features">
+
+                <div>
+                    <span>✓</span>
+                    <strong>مكونات عالية الجودة</strong>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <strong>منتجات طازجة يوميًا</strong>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <strong>تصميمات تناسب مناسبتك</strong>
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    <strong>اهتمام بأدق التفاصيل</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="container stats-grid">
+
+        <div>
+            <strong>20+</strong>
+            <span>عامًا من الخبرة</span>
+        </div>
+
+        <div>
+            <strong>50K+</strong>
+            <span>عميل سعيد</span>
+        </div>
+
+        <div>
+            <strong>100+</strong>
+            <span>نوع من الحلويات</span>
+        </div>
+
+        <div>
+            <strong>4.9</strong>
+            <span>تقييم العملاء ★</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= REVIEWS ================= -->
+
+<section class="reviews" id="reviews">
+
+    <div class="container">
+
+        <div class="section-heading center">
+
+            <div>
+                <span class="section-label">عملاؤنا أولًا</span>
+
+                <h2>
+                    ماذا يقول
+                    <span>عملاؤنا؟</span>
+                </h2>
+            </div>
+
+        </div>
+
+
+        <div class="reviews-grid">
+
+            <div class="review-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "بجد من أجمل الحلويات اللي جربتها،
+                    الطعم ممتاز والشكل أحلى بكتير."
+                </p>
+
+                <strong>محمد أحمد</strong>
+
+            </div>
+
+
+            <div class="review-card featured">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "طلبت تورتة عيد ميلاد وكانت تحفة!
+                    كل الناس سألتني جبتها منين."
+                </p>
+
+                <strong>سارة محمود</strong>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    "الخدمة ممتازة والحلويات طازجة جدًا.
+                    أكيد مش آخر مرة أطلب من المجد."
+                </p>
+
+                <strong>أحمد علي</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta" id="contact">
+
+    <div class="container">
+
+        <div class="cta-content">
+
+            <span>جاهز للحظة حلوة؟</span>
+
+            <h2>
+                خلي مناسبتك
+                <br>
+                <strong>أحلى مع المجد</strong>
+            </h2>
+
+            <p>
+                تواصل معنا الآن واحجز طلبك.
+            </p>
+
+            <div class="cta-buttons">
+
+                <a href="https://wa.me/201130049823"
+                   target="_blank"
+                   class="primary-btn">
+                    اطلب عبر واتساب
+                </a>
+
+                <a href="tel:01130049823"
+                   class="phone-btn">
+                    ☎ 01130049823
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+
+            <a href="#" class="logo">
+
+                <span class="logo-icon">✦</span>
+
+                <div>
+                    <strong>حلواني المجد</strong>
+                    <small>طعم يصنع الذكريات</small>
+                </div>
+
+            </a>
+
+            <p>
+                نصنع لحظات السعادة من أجود
+                المكونات وأشهى الوصفات.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>روابط سريعة</h4>
+
+            <a href="#home">الرئيسية</a>
+            <a href="#products">منتجاتنا</a>
+            <a href="#about">عن المجد</a>
+            <a href="#reviews">آراء العملاء</a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h4>تواصل معنا</h4>
+
+            <a href="tel:01130049823">
+                ☎ 01130049823
+            </a>
+
+            <a href="https://wa.me/201130049823"
+               target="_blank">
+                WhatsApp
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 حلواني المجد — جميع الحقوق محفوظة
+
+    </div>
+
+</footer>
+
+
+<!-- FLOATING WHATSAPP -->
+
+<a href="https://wa.me/201130049823"
+   class="whatsapp"
+   target="_blank"
+   aria-label="تواصل معنا عبر واتساب">
+
+    <span>✆</span>
+
+</a>
+
+
+<!-- ================= ASK HALAWANY CHATBOT ================= -->
+
+<button id="hw-chat-btn" aria-label="اسأل حلواني">
+    <span class="hw-icon">💬</span>
+    <span class="hw-label">اسأل حلواني</span>
+</button>
+
+<div id="hw-chat-window">
+
+    <div id="hw-chat-header">
+        <div class="hw-title">
+            <span class="hw-dot"></span>
+            اسأل حلواني
+        </div>
+        <button id="hw-chat-close" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div id="hw-chat-body"></div>
+
+    <div class="hw-quick" id="hw-quick-replies">
+        <button data-q="المنتجات">منتجاتكم؟</button>
+        <button data-q="الأسعار">الأسعار</button>
+        <button data-q="التوصيل">التوصيل</button>
+        <button data-q="ساعات العمل">ساعات العمل</button>
+        <button data-q="تواصل">تواصل معكم</button>
+    </div>
+
+    <div id="hw-chat-input-area">
+        <input type="text" id="hw-chat-input" placeholder="اكتب سؤالك هنا...">
+        <button id="hw-chat-send" aria-label="إرسال">➤</button>
+    </div>
+
+</div>
+
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.querySelector(".menu");
+
+menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("active");
+});
+
+
+document.querySelectorAll(".menu a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        menu.classList.remove("active");
+    });
+
+});
+
+
+window.addEventListener("scroll", () => {
+
+    const header = document.querySelector(".header");
+
+    if(window.scrollY > 50){
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+
+});
+
+
+/* ================= ASK HALAWANY CHATBOT LOGIC ================= */
+
+(function(){
+
+    const WHATSAPP_NUMBER = "201130049823";
+
+    const chatBtn   = document.getElementById("hw-chat-btn");
+    const chatWin   = document.getElementById("hw-chat-window");
+    const chatBody  = document.getElementById("hw-chat-body");
+    const chatInput = document.getElementById("hw-chat-input");
+    const chatSend  = document.getElementById("hw-chat-send");
+    const quickWrap = document.getElementById("hw-quick-replies");
+
+    function addMessage(text, who){
+        const div = document.createElement("div");
+        div.className = "hw-msg " + (who === "user" ? "hw-user" : "hw-bot");
+        div.textContent = text;
+        chatBody.appendChild(div);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function waLink(text){
+        return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    }
+
+    // Simple keyword-based responses (Arabic)
+    function getReply(raw){
+        const msg = raw.trim().toLowerCase();
+
+        if(!msg) return "اكتب سؤالك وأنا هساعدك 😊";
+
+        if(msg.includes("سلام") || msg.includes("مرحبا") || msg.includes("اهلا") || msg.includes("أهلا")){
+            return "أهلًا بيك في حلواني المجد! 🍰 اسألني عن المنتجات، الأسعار، التوصيل، أو ساعات العمل.";
+        }
+
+        if(msg.includes("كيك") && !msg.includes("فراولة")){
+            return "كيك المجد كيك فاخر بطبقات كريمية غنية، السعر بيختلف حسب الحجم. تحب تطلبه دلوقتي؟";
+        }
+
+        if(msg.includes("فراولة")){
+            return "كيك الفراولة عندنا مصنوع بفراولة طازجة وكريمة غنية، ومن أكتر المنتجات المميزة عندنا.";
+        }
+
+        if(msg.includes("تيراميسو")){
+            return "التيراميسو عندنا بطعم إيطالي أصيل، قهوة وكريمة بمذاق مميز.";
+        }
+
+        if(msg.includes("دونات")){
+            return "الدونات عندنا طرية وهشة ومغطاة بأشهى النكهات، بتتحضر طازجة يوميًا.";
+        }
+
+        if(msg.includes("منتج") || msg.includes("عندكم ايه") || msg.includes("قائمة")){
+            return "منتجاتنا الأساسية: كيك المجد، تيراميسو، دونات، وكيك الفراولة — بالإضافة لتشكيلة تانية كبيرة. تحب أعرّفك على واحد منهم؟";
+        }
+
+        if(msg.includes("سعر") || msg.includes("تمن") || msg.includes("بكام") || msg.includes("فلوس")){
+            return "الأسعار بتختلف حسب النوع والحجم. أفضل طريقة تعرف السعر بالظبط إنك تكلمنا على واتساب وهيبعتولك التفاصيل فورًا.";
+        }
+
+        if(msg.includes("توصيل") || msg.includes("شحن") || msg.includes("delivery")){
+            return "بنوفر خدمة التوصيل، وتفاصيل المناطق والمواعيد بتتحدد على واتساب حسب موقعك.";
+        }
+
+        if(msg.includes("ساع") || msg.includes("وقت العمل") || msg.includes("فاتح") || msg.includes("مواعيد")){
+            return "لمعرفة مواعيد العمل بالتفصيل، كلمنا على واتساب أو اتصل بينا على 01130049823.";
+        }
+
+        if(msg.includes("رقم") || msg.includes("تليفون") || msg.includes("موبايل") || msg.includes("اتصال")){
+            return "تقدر تتصل بينا على 01130049823، أو تكلمنا مباشرة على واتساب.";
+        }
+
+        if(msg.includes("واتس") || msg.includes("تواصل") || msg.includes("اطلب")){
+            return "اضغط على زر واتساب اللي هيفتح دلوقتي وهنكمل معاك تفاصيل الطلب 👇";
+        }
+
+        if(msg.includes("عنوان") || msg.includes("فرع") || msg.includes("مكان") || msg.includes("لوكيشن")){
+            return "لمعرفة أقرب فرع أو موقعنا بالظبط، كلمنا على واتساب أو اتصل على 01130049823.";
+        }
+
+        if(msg.includes("شكرا") || msg.includes("تمام") || msg.includes("مشكور")){
+            return "العفو! 🌸 لو محتاج أي حاجة تانية أنا موجود.";
+        }
+
+        return "ممكن توضح أكتر؟ تقدر تسألني عن المنتجات، الأسعار، التوصيل، ساعات العمل، أو تكلمنا مباشرة على واتساب.";
+    }
+
+    function handleUserMessage(text){
+        if(!text.trim()) return;
+        addMessage(text, "user");
+        chatInput.value = "";
+
+        setTimeout(() => {
+            const reply = getReply(text);
+            addMessage(reply, "bot");
+
+            if(/واتس|اطلب|طلب/.test(text.toLowerCase())){
+                const link = document.createElement("a");
+                link.href = waLink(text);
+                link.target = "_blank";
+                link.textContent = "فتح واتساب";
+                link.style.display = "inline-block";
+                link.style.marginTop = "6px";
+                link.style.color = "#8a5a1c";
+                link.style.fontWeight = "700";
+                link.style.textDecoration = "underline";
+                link.style.alignSelf = "flex-end";
+                chatBody.appendChild(link);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }, 350);
+    }
+
+    chatBtn.addEventListener("click", () => {
+        chatWin.classList.toggle("hw-open");
+        if(chatWin.classList.contains("hw-open") && chatBody.children.length === 0){
+            addMessage("أهلًا بيك في حلواني المجد! 🍰 أنا هنا أساعدك تعرف كل حاجة عن منتجاتنا. اختار سؤال جاهز أو اكتب اللي محتاجه.", "bot");
+        }
+    });
+
+    document.getElementById("hw-chat-close").addEventListener("click", () => {
+        chatWin.classList.remove("hw-open");
+    });
+
+    chatSend.addEventListener("click", () => handleUserMessage(chatInput.value));
+
+    chatInput.addEventListener("keydown", (e) => {
+        if(e.key === "Enter") handleUserMessage(chatInput.value);
+    });
+
+    quickWrap.addEventListener("click", (e) => {
+        if(e.target.tagName === "BUTTON"){
+            handleUserMessage(e.target.getAttribute("data-q"));
+        }
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
